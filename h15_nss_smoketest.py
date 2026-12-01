@@ -46,7 +46,8 @@ MIRRORS: dict[str, str] = {
     "esa": "https://gea.esac.esa.int/tap-server/tap/sync",
 }
 
-DEFAULT_NSS_TABLE = "gaiadr4.non_single_star"
+# Primary Gaia DR4 two-body orbital solutions table (bright-star supplement: gaiadr4.nss_two_body_orbit_supp).
+DEFAULT_NSS_TABLE = "gaiadr4.nss_two_body_orbit"
 
 
 def build_adql_query(table: str = DEFAULT_NSS_TABLE, limit: int = HARD_ROW_CAP) -> str:
