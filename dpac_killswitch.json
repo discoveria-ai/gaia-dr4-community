@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0.0",
+  "release": "Gaia-DR4-pre-release-template",
+  "updated_utc": "2026-12-01T12:00:00Z",
+  "source_url": "https://www.cosmos.esa.int/web/gaia-users/known-issues",
+  "contact": "research@keplercircle.org",
+  "description": "Dynamic exclusion ruleset for Gaia DR4 community pipelines. Maintainers and DPAC contributors can append source_ids or predicate rules to quarantine spurious solutions before downstream scientific claims.",
+  "excluded_source_ids": [],
+  "rules": [
+    {
+      "id": "DR3-KI-NSS-GOF",
+      "active": true,
+      "severity": "REJECT_KNOWN_ISSUE",
+      "reference": "https://www.cosmos.esa.int/web/gaia-users/known-issues (Gaia DR3 NSS high goodness-of-fit spurious orbital solutions)",
+      "description": "Reject NSS orbital solutions with goodness_of_fit > 10.0, a documented DR3 failure mode for poorly constrained astrometric/spectroscopic orbits.",
+      "match": {
+        "all": [
+          {
+            "field": "nss_solution_type",
+            "op": "in",
+            "value": [
+              "Orbital",
+              "OrbitalAlternative",
+              "AstroSpectroSB1"
+            ]
+          },
+          {
+            "field": "goodness_of_fit",
+            "op": "gt",
+            "value": 10.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "DR3-KI-BRIGHT-SATURATION",
+      "active": true,
+      "severity": "REJECT_KNOWN_ISSUE",
+      "reference": "https://www.cosmos.esa.int/web/gaia-users/known-issues (Gaia DR3 bright-star G < 6 saturation astrometric bias)",
+      "description": "Reject saturated bright stars (phot_g_mean_mag < 6.0) exhibiting elevated astrometric_excess_noise > 0.5 mas.",
+      "match": {
+        "all": [
+          {
+            "field": "phot_g_mean_mag",
+            "op": "lt",
+            "value": 6.0
+          },
+          {
+            "field": "astrometric_excess_noise",
+            "op": "gt",
+            "value": 0.5
+          }
+        ]
+      }
+    }
+  ]
+}
